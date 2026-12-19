@@ -6,15 +6,9 @@ const CATEGORIES = [
   { id: 'other',  label: 'その他', src: 'other_data.json' },
 ];
 
-// 既定のセクション(コーヒー用)。他のJSONは先頭に "sections": [{key,label,badge}] を書けば上書きできる。
-// JSONに "notice"(帯の文言)や "legend": true(苦味の凡例)も指定可能。
-const SECTIONS = [
-  { key: 'mild',    label: 'ライト · MILD ROAST' },
-  { key: 'medium',  label: 'マイルド · MEDIUM ROAST' },
-  { key: 'dark',    label: 'ダーク · DARK ROAST' },
-  { key: 'flavor',  label: 'フレーバー · FLAVORED' },
-  { key: 'limited', label: '期間限定 · LIMITED', badge: '期間限定' },
-];
+// 各JSONの先頭に "sections": [{key または keys:[...], label, badge}] で見出しを定義する。
+// keys を使うと複数グループを1つの見出しにまとめられる(期間限定は各カードに印が付く)。
+// "notice"(帯の文言)と "legend": true(苦味の凡例)も指定可能。
 
 const MAX = 13; // 苦味(intensity)の最大値
 
@@ -39,6 +33,7 @@ function capsuleSVG(c) {
 }
 
 function renderCard(c) {
+  const limited = c._limited ? '<span class="badge">期間限定</span>' : '';
   const pct = ((c.intensity || 0) / MAX * 100).toFixed(1);
   const tags = (c.aroma || []).map(a => `<span class="tag">${esc(a)}</span>`).join('');
   const decaf = c.decaf ? '<span class="tag-decaf">デカフェ</span>' : '';
@@ -47,7 +42,7 @@ function renderCard(c) {
       ${c.cap ? `<div>${capsuleSVG(c.cap)}</div>` : ''}
       <div>
         <div class="coffee-name">${esc(c.name)}</div>
-        <div class="coffee-sub">${esc(c.sub || '')}${decaf}</div>
+        <div class="coffee-sub">${esc(c.sub || '')}${decaf}${limited}</div>
       </div>
     </div>
     ${c.intensity != null ? `<div class="intensity-row">
@@ -66,15 +61,18 @@ const LEGEND = `<div class="legend"><span>苦味</span><div class="legend-bar">
 
 function renderMenu(data) {
   const active = data.active || {};
-  const html = (data.sections || SECTIONS)
-    .filter(s => (active[s.key] || []).length)
-    .map(s => `<section class="section">
+  const html = (data.sections || []).map(s => {
+    const keys = s.keys || [s.key];
+    const merge = keys.length > 1;
+    const items = keys.flatMap(k => (active[k] || []).map(c => ({ ...c, _limited: merge && k === 'limited' })));
+    if (!items.length) return '';
+    return `<section class="section">
       <div class="section-label"><span>${s.label}</span>${s.badge ? `<span class="badge">${s.badge}</span>` : ''}</div>
-      <div class="grid">${active[s.key].map(renderCard).join('')}</div>
-    </section>`).join('');
-  const isCoffee = !data.sections;
-  const notice = data.notice ?? (isCoffee ? '☆ 全コーヒー、ミルクフォーム追加できます ☆' : '');
-  const legend = data.legend ?? isCoffee;
+      <div class="grid">${items.map(renderCard).join('')}</div>
+    </section>`;
+  }).join('');
+  const notice = data.notice || '';
+  const legend = !!data.legend;
   const head = (notice || legend) ? `<div style="text-align:center;margin-bottom:6px">${notice ? `<span class="notice">${esc(notice)}</span>` : ''}${legend ? LEGEND : ''}</div>` : '';
   return head + (html || '<p>現在ご用意できるメニューはありません。</p>');
 }

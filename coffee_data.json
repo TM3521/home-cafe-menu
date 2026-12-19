@@ -1,4 +1,18 @@
 {
+  "sections": [
+    {
+      "keys": [
+        "mild",
+        "medium",
+        "dark",
+        "flavor",
+        "limited"
+      ],
+      "label": "コーヒー · COFFEE"
+    }
+  ],
+  "notice": "☆ 全コーヒー、ミルクフォーム追加できます ☆",
+  "legend": true,
   "active": {
     "mild": [],
     "dark": [],
@@ -7,8 +21,14 @@
         "name": "メロツィオ（デカフェ）",
         "sub": "マグ 230ml",
         "intensity": 6,
-        "aroma": ["ビスケットのような香り", "ハチミツのような香り"],
-        "cap": { "color": "#e8d9b0", "shine": "#f5ecd0" },
+        "aroma": [
+          "ビスケットのような香り",
+          "ハチミツのような香り"
+        ],
+        "cap": {
+          "color": "#e8d9b0",
+          "shine": "#f5ecd0"
+        },
         "decaf": true
       }
     ],
@@ -18,8 +38,15 @@
         "sub": "マグ 230ml",
         "section": "flavor",
         "intensity": 5,
-        "aroma": ["ハチミツのような香り", "キャラメルのような香り", "花のような香り"],
-        "cap": { "color": "#a07830", "shine": "#c09850" }
+        "aroma": [
+          "ハチミツのような香り",
+          "キャラメルのような香り",
+          "花のような香り"
+        ],
+        "cap": {
+          "color": "#a07830",
+          "shine": "#c09850"
+        }
       }
     ],
     "limited": [
@@ -28,88 +55,146 @@
         "sub": "マグ 230ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["焙煎の香り", "木のような香り", "胡椒のような香り"],
-        "cap": { "color": "#80c8e8", "shine": "#a8ddf5" }
+        "aroma": [
+          "焙煎の香り",
+          "木のような香り",
+          "胡椒のような香り"
+        ],
+        "cap": {
+          "color": "#80c8e8",
+          "shine": "#a8ddf5"
+        }
       },
       {
         "name": "トゥギャザネスブレンド",
         "sub": "ダブルエスプレッソ 80ml",
         "section": "limited",
         "intensity": 8,
-        "aroma": ["シトラスやはちみつのような香り"],
-        "cap": { "color": "#181818", "shine": "#2a8a40" }
+        "aroma": [
+          "シトラスやはちみつのような香り"
+        ],
+        "cap": {
+          "color": "#181818",
+          "shine": "#2a8a40"
+        }
       },
       {
         "name": "ストーミオ ゴー",
         "sub": "マグ 230ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["穀物やスパイス、木を思わせる香り"],
-        "cap": { "color": "#1a4a20", "shine": "#2a6a30" }
+        "aroma": [
+          "穀物やスパイス、木を思わせる香り"
+        ],
+        "cap": {
+          "color": "#1a4a20",
+          "shine": "#2a6a30"
+        }
       },
       {
         "name": "シナモンアップルクリスプ",
         "sub": "マグ 230ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["シナモンとアップルの香り"],
-        "cap": { "color": "#a03828", "shine": "#8a5a30" }
+        "aroma": [
+          "シナモンとアップルの香り"
+        ],
+        "cap": {
+          "color": "#a03828",
+          "shine": "#8a5a30"
+        }
       },
       {
         "name": "メープルピーカン",
         "sub": "マグ 230ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["メープルシロップとピーカンナッツの香り"],
-        "cap": { "color": "#f0e4c8", "shine": "#e8902a" }
+        "aroma": [
+          "メープルシロップとピーカンナッツの香り"
+        ],
+        "cap": {
+          "color": "#f0e4c8",
+          "shine": "#e8902a"
+        }
       },
       {
         "name": "ユズ バニラ －バーアイス",
         "sub": "ダブルエスプレッソ 80ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["バニラの香り"],
-        "cap": { "color": "#f0e080", "shine": "#f8f0a0" }
+        "aroma": [
+          "バニラの香り"
+        ],
+        "cap": {
+          "color": "#f0e080",
+          "shine": "#f8f0a0"
+        }
       },
       {
         "name": "ココナッツ バニラ",
         "sub": "マグ 230ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["バニラの香り", "ココナッツの香り"],
-        "cap": { "color": "#f0ece4", "shine": "#f8f5f0" }
+        "aroma": [
+          "バニラの香り",
+          "ココナッツの香り"
+        ],
+        "cap": {
+          "color": "#f0ece4",
+          "shine": "#f8f5f0"
+        }
       },
       {
         "name": "クリスタル スパーク ダブルエスプレッソ",
         "sub": "ダブルエスプレッソ 80ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["ビスケットやフルーツやココアのような香り"],
-        "cap": { "color": "#2a6a35", "shine": "#f0f0f0" }
+        "aroma": [
+          "ビスケットやフルーツやココアのような香り"
+        ],
+        "cap": {
+          "color": "#2a6a35",
+          "shine": "#f0f0f0"
+        }
       },
       {
         "name": "ヘーゼルナッツ ブラウニー フレーバー",
         "sub": "マグ 230ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["ブラウニーやヘーゼルナッツのような香り"],
-        "cap": { "color": "#d85a90", "shine": "#f0f0f0" }
+        "aroma": [
+          "ブラウニーやヘーゼルナッツのような香り"
+        ],
+        "cap": {
+          "color": "#d85a90",
+          "shine": "#f0f0f0"
+        }
       },
       {
         "name": "スターバックス@スマトラ",
         "sub": "マグ 230ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["ハーブとスパイスの香り"],
-        "cap": { "color": "#d04870", "shine": "#e870a0" }
+        "aroma": [
+          "ハーブとスパイスの香り"
+        ],
+        "cap": {
+          "color": "#d04870",
+          "shine": "#e870a0"
+        }
       },
       {
         "name": "ブルーベリー チーズケーキ フレーバー",
         "sub": "マグ 230ml",
         "section": "limited",
         "intensity": 6,
-        "aroma": ["ブルーベリーチーズケーキのような香り"],
-        "cap": { "color": "#70b8d8", "shine": "#f0f0f0" }
+        "aroma": [
+          "ブルーベリーチーズケーキのような香り"
+        ],
+        "cap": {
+          "color": "#70b8d8",
+          "shine": "#f0f0f0"
+        }
       }
     ]
   },
@@ -119,8 +204,14 @@
       "sub": "マグ 230ml",
       "section": "medium",
       "intensity": 5,
-      "aroma": ["焙煎の香り", "ベルベットのような香り"],
-      "cap": { "color": "#1a1a1a", "shine": "#cc2020" },
+      "aroma": [
+        "焙煎の香り",
+        "ベルベットのような香り"
+      ],
+      "cap": {
+        "color": "#1a1a1a",
+        "shine": "#cc2020"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -128,8 +219,13 @@
       "sub": "ダブルエスプレッソ 80ml",
       "section": "limited",
       "intensity": 6,
-      "aroma": ["穀物のような香り"],
-      "cap": { "color": "#80c8e8", "shine": "#a8ddf5" },
+      "aroma": [
+        "穀物のような香り"
+      ],
+      "cap": {
+        "color": "#80c8e8",
+        "shine": "#a8ddf5"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -137,8 +233,15 @@
       "sub": "ダブルエスプレッソ 80ml",
       "section": "dark",
       "intensity": 8,
-      "aroma": ["木のような香り", "乾燥した植物のような香り", "深い焙煎香"],
-      "cap": { "color": "#111128", "shine": "#222248" },
+      "aroma": [
+        "木のような香り",
+        "乾燥した植物のような香り",
+        "深い焙煎香"
+      ],
+      "cap": {
+        "color": "#111128",
+        "shine": "#222248"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -146,8 +249,13 @@
       "sub": "マグ 230ml",
       "section": "dark",
       "intensity": 8,
-      "aroma": ["焙煎の香り"],
-      "cap": { "color": "#1a4a20", "shine": "#2a6a30" },
+      "aroma": [
+        "焙煎の香り"
+      ],
+      "cap": {
+        "color": "#1a4a20",
+        "shine": "#2a6a30"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -155,8 +263,13 @@
       "sub": "グランルンゴ 150ml",
       "section": "dark",
       "intensity": 8,
-      "aroma": ["木のような香り"],
-      "cap": { "color": "#888888", "shine": "#aaaaaa" },
+      "aroma": [
+        "木のような香り"
+      ],
+      "cap": {
+        "color": "#888888",
+        "shine": "#aaaaaa"
+      },
       "decaf": true,
       "note": "品切れのため一時的に非表示"
     },
@@ -165,8 +278,15 @@
       "sub": "マグ 230ml",
       "section": "flavor",
       "intensity": 6,
-      "aroma": ["キャラメルのような香り", "ハチミツのような香り", "ビスケットのような香り"],
-      "cap": { "color": "#a06800", "shine": "#c08810" },
+      "aroma": [
+        "キャラメルのような香り",
+        "ハチミツのような香り",
+        "ビスケットのような香り"
+      ],
+      "cap": {
+        "color": "#a06800",
+        "shine": "#c08810"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -174,8 +294,15 @@
       "sub": "エスプレッソ 40ml",
       "section": "dark",
       "intensity": 11,
-      "aroma": ["穀物のような香り", "ココアのような香り", "木のような香り"],
-      "cap": { "color": "#1a4a20", "shine": "#2a6a30" },
+      "aroma": [
+        "穀物のような香り",
+        "ココアのような香り",
+        "木のような香り"
+      ],
+      "cap": {
+        "color": "#1a4a20",
+        "shine": "#2a6a30"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -183,8 +310,15 @@
       "sub": "エスプレッソ 40ml",
       "section": "dark",
       "intensity": 9,
-      "aroma": ["深い焙煎香", "穀物のような香り", "スパイシーな香り"],
-      "cap": { "color": "#3a1a6a", "shine": "#5a30a0" },
+      "aroma": [
+        "深い焙煎香",
+        "穀物のような香り",
+        "スパイシーな香り"
+      ],
+      "cap": {
+        "color": "#3a1a6a",
+        "shine": "#5a30a0"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -192,8 +326,13 @@
       "sub": "エスプレッソ 40ml",
       "section": "medium",
       "intensity": 4,
-      "aroma": ["マイルドな香り"],
-      "cap": { "color": "#e8c830", "shine": "#f0e050" },
+      "aroma": [
+        "マイルドな香り"
+      ],
+      "cap": {
+        "color": "#e8c830",
+        "shine": "#f0e050"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -201,8 +340,13 @@
       "sub": "マグ 230ml",
       "section": "limited",
       "intensity": 6,
-      "aroma": ["穀物と甘い香り"],
-      "cap": { "color": "#f0c8d0", "shine": "#f8dde3" },
+      "aroma": [
+        "穀物と甘い香り"
+      ],
+      "cap": {
+        "color": "#f0c8d0",
+        "shine": "#f8dde3"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -210,8 +354,13 @@
       "sub": "ダブルエスプレッソ 80ml",
       "section": "limited",
       "intensity": 6,
-      "aroma": ["高麗人参エキスとキャラメルの香り"],
-      "cap": { "color": "#ec7868", "shine": "#f5a090" },
+      "aroma": [
+        "高麗人参エキスとキャラメルの香り"
+      ],
+      "cap": {
+        "color": "#ec7868",
+        "shine": "#f5a090"
+      },
       "note": "品切れのため一時的に非表示"
     },
     {
@@ -219,8 +368,13 @@
       "sub": "マグ 230ml",
       "section": "limited",
       "intensity": 4,
-      "aroma": ["フレンチラベンダーとバニラの香り"],
-      "cap": { "color": "#8060b0", "shine": "#a080d0" },
+      "aroma": [
+        "フレンチラベンダーとバニラの香り"
+      ],
+      "cap": {
+        "color": "#8060b0",
+        "shine": "#a080d0"
+      },
       "decaf": true,
       "note": "飲み切り"
     },
@@ -229,8 +383,15 @@
       "sub": "マグ 230ml",
       "section": "medium",
       "intensity": 6,
-      "aroma": ["ビスケットのような香り", "ハチミツのような香り", "麦芽のような香り"],
-      "cap": { "color": "#e8d9b0", "shine": "#f5ecd0" },
+      "aroma": [
+        "ビスケットのような香り",
+        "ハチミツのような香り",
+        "麦芽のような香り"
+      ],
+      "cap": {
+        "color": "#e8d9b0",
+        "shine": "#f5ecd0"
+      },
       "note": "売り切れのため一時的に非表示"
     },
     {
@@ -238,8 +399,15 @@
       "sub": "マグ 230ml",
       "section": "mild",
       "intensity": 2,
-      "aroma": ["フルーティー", "柑橘のような香り", "トーストした穀物のような香り"],
-      "cap": { "color": "#c89a40", "shine": "#e0bc60" },
+      "aroma": [
+        "フルーティー",
+        "柑橘のような香り",
+        "トーストした穀物のような香り"
+      ],
+      "cap": {
+        "color": "#c89a40",
+        "shine": "#e0bc60"
+      },
       "note": "在庫切れのため一時的に非表示"
     }
   ]
