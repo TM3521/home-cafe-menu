@@ -91,7 +91,7 @@ async function show(cat) {
   [...tabsEl.children].forEach(b => b.setAttribute('aria-selected', b.dataset.id === cat.id));
   menuEl.textContent = '読み込み中…';
   try {
-    cache[cat.id] ??= await (await fetch(cat.src)).json();
+    if (!cache[cat.id]) cache[cat.id] = await (await fetch(cat.src, { cache: 'no-cache' })).json();
     menuEl.innerHTML = renderMenu(cache[cat.id]);
   } catch (e) {
     menuEl.textContent = 'メニューを読み込めませんでした。';
