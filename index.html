@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3a2010">
+<title>おうちカフェ メニュー</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="header">
+    <div class="brand">HOME CAFE MENU</div>
+    <h1 class="title">おうちカフェ メニュー</h1>
+    <p class="subtitle">お好みに合わせてお選びください</p>
+  </header>
+
+  <!-- カテゴリ切り替え（ドリンクが増えたら app.js の CATEGORIES に追加） -->
+  <nav class="tabs" id="tabs" aria-label="カテゴリ"></nav>
+
+  <div id="menu" aria-live="polite">読み込み中…</div>
+
+  <footer class="footer">
+    <span id="footer-note"></span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
