@@ -1,0 +1,11 @@
+{
+  "sections": [
+    { "key": "hot", "label": "ホット · HOT" },
+    { "key": "iced", "label": "アイス · ICED" }
+  ],
+  "active": {
+    "hot": [],
+    "iced": []
+  },
+  "inactive": []
+}

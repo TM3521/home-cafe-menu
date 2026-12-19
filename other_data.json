@@ -1,0 +1,9 @@
+{
+  "sections": [
+    { "key": "all", "label": "その他 · OTHERS" }
+  ],
+  "active": {
+    "all": []
+  },
+  "inactive": []
+}

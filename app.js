@@ -2,10 +2,12 @@
 // ドリンクのカテゴリを増やすときはここに追加し、対応するJSONファイルを置く。
 const CATEGORIES = [
   { id: 'coffee', label: 'コーヒー', src: 'coffee_data.json' },
-  // { id: 'tea', label: '紅茶', src: 'tea_data.json' },
+  { id: 'tea',    label: 'お茶',   src: 'tea_data.json' },
+  { id: 'other',  label: 'その他', src: 'other_data.json' },
 ];
 
-// coffee_data.json の section の表示順と見出し
+// 既定のセクション(コーヒー用)。他のJSONは先頭に "sections": [{key,label,badge}] を書けば上書きできる。
+// JSONに "notice"(帯の文言)や "legend": true(苦味の凡例)も指定可能。
 const SECTIONS = [
   { key: 'mild',    label: 'ライト · MILD ROAST' },
   { key: 'medium',  label: 'マイルド · MEDIUM ROAST' },
@@ -37,23 +39,23 @@ function capsuleSVG(c) {
 }
 
 function renderCard(c) {
-  const pct = (c.intensity / MAX * 100).toFixed(1);
-  const tags = c.aroma.map(a => `<span class="tag">${esc(a)}</span>`).join('');
+  const pct = ((c.intensity || 0) / MAX * 100).toFixed(1);
+  const tags = (c.aroma || []).map(a => `<span class="tag">${esc(a)}</span>`).join('');
   const decaf = c.decaf ? '<span class="tag-decaf">デカフェ</span>' : '';
   return `<div class="card">
     <div class="card-top">
-      <div>${capsuleSVG(c.cap)}</div>
+      ${c.cap ? `<div>${capsuleSVG(c.cap)}</div>` : ''}
       <div>
         <div class="coffee-name">${esc(c.name)}</div>
-        <div class="coffee-sub">${esc(c.sub)}${decaf}</div>
+        <div class="coffee-sub">${esc(c.sub || '')}${decaf}</div>
       </div>
     </div>
-    <div class="intensity-row">
+    ${c.intensity != null ? `<div class="intensity-row">
       <span class="int-label">苦味</span>
       <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barColor(c.intensity)}"></div></div>
       <span class="int-num">${c.intensity}</span>
-    </div>
-    <div class="aroma-row">${tags}</div>
+    </div>` : ''}
+    ${tags ? `<div class="aroma-row">${tags}</div>` : ''}
   </div>`;
 }
 
@@ -64,13 +66,17 @@ const LEGEND = `<div class="legend"><span>苦味</span><div class="legend-bar">
 
 function renderMenu(data) {
   const active = data.active || {};
-  const html = SECTIONS
+  const html = (data.sections || SECTIONS)
     .filter(s => (active[s.key] || []).length)
     .map(s => `<section class="section">
       <div class="section-label"><span>${s.label}</span>${s.badge ? `<span class="badge">${s.badge}</span>` : ''}</div>
       <div class="grid">${active[s.key].map(renderCard).join('')}</div>
     </section>`).join('');
-  return `<div style="text-align:center;margin-bottom:6px"><span class="notice">☆ 全コーヒー、ミルクフォーム追加できます ☆</span>${LEGEND}</div>` + (html || '<p>現在ご用意できるメニューはありません。</p>');
+  const isCoffee = !data.sections;
+  const notice = data.notice ?? (isCoffee ? '☆ 全コーヒー、ミルクフォーム追加できます ☆' : '');
+  const legend = data.legend ?? isCoffee;
+  const head = (notice || legend) ? `<div style="text-align:center;margin-bottom:6px">${notice ? `<span class="notice">${esc(notice)}</span>` : ''}${legend ? LEGEND : ''}</div>` : '';
+  return head + (html || '<p>現在ご用意できるメニューはありません。</p>');
 }
 
 // ===== 起動 =====
