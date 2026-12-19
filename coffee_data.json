@@ -5,10 +5,14 @@
         "mild",
         "medium",
         "dark",
-        "flavor",
-        "limited"
+        "flavor"
       ],
       "label": "コーヒー · COFFEE"
+    },
+    {
+      "key": "limited",
+      "label": "期間限定 · LIMITED",
+      "badge": "期間限定"
     }
   ],
   "notice": "☆ 全コーヒー、ミルクフォーム追加できます ☆",
