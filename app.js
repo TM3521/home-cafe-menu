@@ -9,6 +9,7 @@ const CATEGORIES = [
 // 各JSONの先頭に "sections": [{key または keys:[...], label, badge}] で見出しを定義する。
 // keys を使うと複数グループを1つの見出しにまとめられる(期間限定は各カードに印が付く)。
 // "nameOnly": true で名前だけのカード表示(詳細データはJSONに残る)。
+// 各ドリンクに "note": "注釈" を書くと名前の下に小さく表示される。
 // "notice"(帯の文言)と "legend": true(苦味の凡例)も指定可能。
 
 const MAX = 13; // 苦味(intensity)の最大値
@@ -34,7 +35,8 @@ function capsuleSVG(c) {
 }
 
 function renderCard(c, nameOnly) {
-  if (nameOnly) return `<div class="card"><div class="coffee-name">${esc(c.name)}</div></div>`;
+  const note = c.note ? `<div class="note">${esc(c.note)}</div>` : '';
+  if (nameOnly) return `<div class="card"><div class="coffee-name">${esc(c.name)}</div>${note}</div>`;
   const limited = c._limited ? '<span class="badge">期間限定</span>' : '';
   const pct = ((c.intensity || 0) / MAX * 100).toFixed(1);
   const tags = (c.aroma || []).map(a => `<span class="tag">${esc(a)}</span>`).join('');
@@ -45,6 +47,7 @@ function renderCard(c, nameOnly) {
       <div>
         <div class="coffee-name">${esc(c.name)}</div>
         <div class="coffee-sub">${esc(c.sub || '')}${decaf}${limited}</div>
+        ${note}
       </div>
     </div>
     ${c.intensity != null ? `<div class="intensity-row">
