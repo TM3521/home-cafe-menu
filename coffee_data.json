@@ -12,7 +12,7 @@
     }
   ],
   "notice": "☆ 全コーヒー、ミルクフォーム追加できます ☆",
-  "legend": true,
+  "legend": false,
   "active": {
     "mild": [],
     "dark": [],
@@ -410,5 +410,6 @@
       },
       "note": "在庫切れのため一時的に非表示"
     }
-  ]
+  ],
+  "nameOnly": true
 }

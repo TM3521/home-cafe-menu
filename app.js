@@ -8,6 +8,7 @@ const CATEGORIES = [
 
 // 各JSONの先頭に "sections": [{key または keys:[...], label, badge}] で見出しを定義する。
 // keys を使うと複数グループを1つの見出しにまとめられる(期間限定は各カードに印が付く)。
+// "nameOnly": true で名前だけのカード表示(詳細データはJSONに残る)。
 // "notice"(帯の文言)と "legend": true(苦味の凡例)も指定可能。
 
 const MAX = 13; // 苦味(intensity)の最大値
@@ -32,7 +33,8 @@ function capsuleSVG(c) {
   </svg>`;
 }
 
-function renderCard(c) {
+function renderCard(c, nameOnly) {
+  if (nameOnly) return `<div class="card"><div class="coffee-name">${esc(c.name)}</div></div>`;
   const limited = c._limited ? '<span class="badge">期間限定</span>' : '';
   const pct = ((c.intensity || 0) / MAX * 100).toFixed(1);
   const tags = (c.aroma || []).map(a => `<span class="tag">${esc(a)}</span>`).join('');
@@ -68,7 +70,7 @@ function renderMenu(data) {
     if (!items.length) return '';
     return `<section class="section">
       <div class="section-label"><span>${s.label}</span>${s.badge ? `<span class="badge">${s.badge}</span>` : ''}</div>
-      <div class="grid">${items.map(renderCard).join('')}</div>
+      <div class="grid">${items.map(c => renderCard(c, data.nameOnly)).join('')}</div>
     </section>`;
   }).join('');
   const notice = data.notice || '';
